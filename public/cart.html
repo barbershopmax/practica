@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — «Домовой»</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span class="topbar__city">Москва</span>
+    <a class="topbar__phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
+    <a class="btn btn--small btn--outline topbar__callback" href="contacts.html#feedback">Заказать звонок</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="34" height="34">
+      <span class="logo__text">Домовой</span>
+    </a>
+
+    <button class="btn btn--catalog" id="catalogBtn" type="button" aria-expanded="false" aria-controls="catalogMenu">
+      Каталог
+    </button>
+
+    <form class="search" id="searchForm" role="search">
+      <input class="search__input" id="searchInput" type="search" name="search" placeholder="Найти диван, кровать, стол" aria-label="Поиск по каталогу">
+      <button class="search__btn" type="submit" aria-label="Найти">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+    </form>
+
+    <a class="header__icon header__icon--favorite" href="favorites.html" aria-label="Избранное">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>
+      <span class="header__icon-text">Избранное</span>
+    </a>
+
+    <a class="header__icon" href="cart.html" aria-label="Корзина">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.6 10h10.2l2-7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+      <span class="header__icon-text">Корзина</span>
+      <span class="counter" id="cartCount">0</span>
+    </a>
+
+    <a class="header__icon header__icon--profile" href="profile.html" aria-label="Профиль">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5"/></svg>
+      <span class="header__icon-text">Профиль</span>
+    </a>
+
+    <button class="header__burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="dropdown" id="catalogMenu" hidden>
+    <div class="container dropdown__inner">
+      <a href="catalog.html?category=1">Диваны</a>
+      <a href="catalog.html?category=2">Кровати</a>
+      <a href="catalog.html?category=3">Шкафы</a>
+      <a href="catalog.html?category=4">Столы</a>
+      <a href="catalog.html?category=5">Стулья</a>
+      <a href="catalog.html?category=6">Кухни</a>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" hidden>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог мебели</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="favorites.html">Избранное</a>
+    <a href="cart.html">Корзина</a>
+    <a href="profile.html">Профиль</a>
+    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+  </nav>
+</header>
+
+<main class="container page" id="cartPage">
+  <nav class="breadcrumbs">
+    <a href="index.html">Главная</a><span>/</span><span>Корзина</span>
+  </nav>
+
+  <h1>Корзина</h1>
+
+  <div class="cart-layout">
+    <div>
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="summary" id="cartSummary" hidden>
+        <div class="summary__row">
+          <span>Товаров</span>
+          <span id="cartTotalCount">0 шт.</span>
+        </div>
+        <div class="summary__row">
+          <span>Доставка</span>
+          <span>от 1 490 ₽</span>
+        </div>
+        <div class="summary__row summary__row--total">
+          <span>Итого</span>
+          <span id="cartTotalSum">0 ₽</span>
+        </div>
+        <p class="form__note">Бесплатная доставка при заказе от 30 000 ₽. Сборка — 1 490 ₽. Точную стоимость доставки подтвердит менеджер.</p>
+      </div>
+    </div>
+
+    <div class="cart-checkout">
+      <div class="form" id="checkoutLogin" hidden>
+        <h2 class="form__title">Оформление заказа</h2>
+        <p class="form__note">Войдите в аккаунт — контакты подставятся из профиля, а заказ сохранится в истории покупок.</p>
+        <a class="btn btn--primary" href="auth.html?redirect=cart.html">Войти или зарегистрироваться</a>
+      </div>
+
+      <form class="form" id="checkoutForm" novalidate hidden>
+        <h2 class="form__title">Оформление заказа</h2>
+      <p class="form__note">Доставим по Москве и области на следующий день после подтверждения.</p>
+
+      <label class="field">
+        <span class="field__label">Имя</span>
+        <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Телефон</span>
+        <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input type="email" name="email" placeholder="name@mail.ru" autocomplete="email">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Адрес доставки</span>
+        <input type="text" name="address" placeholder="Улица, дом, квартира" autocomplete="street-address">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Комментарий</span>
+        <textarea name="comment" placeholder="Например: нужен подъём на 5 этаж без лифта"></textarea>
+        <span class="field__error"></span>
+      </label>
+
+      <p class="form__error" id="checkoutError"></p>
+
+      <button class="btn btn--primary" type="submit">Оформить заказ</button>
+        <p class="form__note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <h3 class="footer__title">Каталог</h3>
+        <ul class="footer__list">
+          <li><a href="catalog.html?category=1">Диваны</a></li>
+          <li><a href="catalog.html?category=2">Кровати</a></li>
+          <li><a href="catalog.html?category=3">Шкафы</a></li>
+          <li><a href="catalog.html?category=4">Столы</a></li>
+          <li><a href="catalog.html?category=5">Стулья</a></li>
+          <li><a href="catalog.html?category=6">Кухни</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Покупателям</h3>
+        <ul class="footer__list">
+          <li><a href="contacts.html">Доставка и оплата</a></li>
+          <li><a href="contacts.html">Сборка мебели</a></li>
+          <li><a href="about.html">Гарантия</a></li>
+          <li><a href="contacts.html#feedback">Рассрочка</a></li>
+          <li><a href="contacts.html#feedback">Обмен и возврат</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">О компании</h3>
+        <ul class="footer__list">
+          <li><a href="about.html">О магазине</a></li>
+          <li><a href="about.html">Наши шоурумы</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Контакты</h3>
+        <ul class="footer__list">
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:shop@domovoy.ru">shop@domovoy.ru</a></li>
+          <li>Москва, Дмитровское шоссе, 71</li>
+          <li>Ежедневно с 10:00 до 21:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 «Домовой». Мебель для дома.</span>
+      <span>Цены на сайте не являются публичной офертой.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 class="modal__title" id="orderModalTitle">Заказ оформлен</h2>
+    <p class="modal__text">Номер заказа: <strong id="orderNumber"></strong>. Менеджер позвонит в течение рабочего дня, чтобы подтвердить состав и доставку.</p>
+    <a class="btn btn--primary" href="profile.html">Перейти в профиль</a>
+    <button class="btn btn--outline" type="button" data-close>Продолжить покупки</button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

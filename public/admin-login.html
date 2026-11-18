@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в админ-панель — «Домовой»</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="container admin-header__inner">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="34" height="34">
+      <span class="logo__text">Домовой</span>
+    </a>
+    <a class="section-head__link" href="index.html">Вернуться на сайт</a>
+  </div>
+</header>
+
+<main class="container page">
+  <div class="admin-login">
+    <h1>Вход в админ-панель</h1>
+
+    <form class="form" id="adminLoginForm" novalidate>
+      <p class="form__note">Доступ только для сотрудников магазина.</p>
+
+      <label class="field">
+        <span class="field__label">Почта</span>
+        <input type="email" name="email" placeholder="admin@domovoy.ru" autocomplete="username">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input type="password" name="password" placeholder="Пароль" autocomplete="current-password">
+        <span class="field__error"></span>
+      </label>
+
+      <p class="form__error" id="loginError"></p>
+
+      <button class="btn btn--primary" type="submit">Войти</button>
+
+      <p class="form__note">Тестовый доступ: admin@domovoy.ru / admin12345</p>
+    </form>
+  </div>
+</main>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

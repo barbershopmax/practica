@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — «Домовой»</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="container admin-header__inner">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="34" height="34">
+      <span class="logo__text">Домовой</span>
+    </a>
+
+    <div class="admin-header__actions">
+      <span class="admin-user" id="adminName"></span>
+      <a class="section-head__link" href="index.html">На сайт</a>
+      <button class="btn btn--small btn--outline" id="logoutBtn" type="button">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<main class="container page" id="adminPanel">
+  <div class="page-head">
+    <h1>Админ-панель</h1>
+    <span class="page-head__count">Объявления для покупателей</span>
+  </div>
+
+  <div class="admin-grid">
+    <form class="form" id="announcementForm" novalidate>
+      <h2 class="form__title">Новое объявление</h2>
+
+      <label class="field">
+        <span class="field__label">Заголовок</span>
+        <input type="text" name="title" maxlength="120" placeholder="Например: доставка в праздничные дни">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Текст</span>
+        <textarea name="text" maxlength="2000" placeholder="Что нужно сообщить покупателям"></textarea>
+        <span class="field__error"></span>
+      </label>
+
+      <label class="checkbox-field">
+        <input type="checkbox" name="published" checked>
+        Опубликовать сразу
+      </label>
+
+      <p class="form__error" id="announcementError"></p>
+
+      <button class="btn btn--primary" type="submit">Сохранить объявление</button>
+      <p class="form__note" id="announcementStatus"></p>
+    </form>
+
+    <section>
+      <h2 class="admin-list-title">Все объявления</h2>
+      <div class="admin-list" id="adminAnnouncements">
+        <p class="empty">Загружаем объявления…</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

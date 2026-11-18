@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход и регистрация — «Домовой»</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="container admin-header__inner">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="34" height="34">
+      <span class="logo__text">Домовой</span>
+    </a>
+    <a class="section-head__link" href="index.html">Вернуться на сайт</a>
+  </div>
+</header>
+
+<main class="container page">
+  <div class="auth">
+    <h1>Аккаунт покупателя</h1>
+    <p class="auth__note">Войдите, чтобы оформлять заказы и видеть историю покупок.</p>
+
+    <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+      <button class="auth-tab auth-tab--active" type="button" data-tab="login" role="tab" aria-selected="true">
+        Вход
+      </button>
+      <button class="auth-tab" type="button" data-tab="register" role="tab" aria-selected="false">
+        Регистрация
+      </button>
+    </div>
+
+    <form class="form" id="loginForm" novalidate>
+      <label class="field">
+        <span class="field__label">Почта</span>
+        <input type="email" name="email" placeholder="name@mail.ru" autocomplete="username">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input type="password" name="password" placeholder="Пароль" autocomplete="current-password">
+        <span class="field__error"></span>
+      </label>
+
+      <p class="form__error" id="loginError"></p>
+
+      <button class="btn btn--primary" type="submit">Войти</button>
+
+      <p class="form__note">Тестовый профиль: anna@mail.ru / anna12345</p>
+    </form>
+
+    <form class="form" id="registerForm" novalidate hidden>
+      <label class="field">
+        <span class="field__label">Имя</span>
+        <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Почта</span>
+        <input type="email" name="email" placeholder="name@mail.ru" autocomplete="email">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Телефон</span>
+        <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+        <span class="field__error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input type="password" name="password" placeholder="Минимум 6 символов" autocomplete="new-password">
+        <span class="field__error"></span>
+      </label>
+
+      <p class="form__error" id="registerError"></p>
+
+      <button class="btn btn--primary" type="submit">Зарегистрироваться</button>
+
+      <p class="form__note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
